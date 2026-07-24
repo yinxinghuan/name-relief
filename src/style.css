@@ -1,0 +1,229 @@
+:root {
+  color: #101010;
+  background: #f5f3ef;
+  font-family: Arial, "PingFang SC", sans-serif;
+  font-synthesis: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #f5f3ef;
+}
+
+button,
+canvas {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nr {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  user-select: none;
+  touch-action: none;
+  background:
+    radial-gradient(circle at 50% 43%, rgba(255,255,255,.72), rgba(255,255,255,0) 54%),
+    #f5f3ef;
+}
+
+.nr__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.nr__canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.nr__loading,
+.nr__error {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 13px;
+  margin: 0;
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.nr__loading span {
+  width: 48px;
+  height: 1px;
+  background: #101010;
+  transform-origin: left;
+  animation: nr-loading 1.25s cubic-bezier(.65,0,.35,1) infinite;
+}
+
+.nr__loading p,
+.nr__error {
+  margin: 0;
+  color: rgba(16,16,16,.46);
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.nr--ready .nr__loading {
+  opacity: 0;
+}
+
+.nr__error {
+  display: none;
+  padding: 30px;
+  text-align: center;
+}
+
+.nr--error .nr__loading {
+  display: none;
+}
+
+.nr--error .nr__error {
+  display: grid;
+}
+
+.nr__ghost {
+  position: absolute;
+  z-index: 5;
+  top: 59%;
+  left: 28%;
+  width: 46px;
+  height: 46px;
+  opacity: 0;
+  color: #101010;
+  filter: drop-shadow(0 7px 9px rgba(16,16,16,.13));
+  pointer-events: none;
+}
+
+.nr__ghost svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+.nr__ghost.is-visible {
+  opacity: .72;
+  animation: nr-ghost 2.8s cubic-bezier(.45,0,.2,1) both;
+}
+
+.nr__hint {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px));
+  width: calc(100% - 48px);
+  margin: 0;
+  color: rgba(16,16,16,.48);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-align: center;
+  transform: translate(-50%, 7px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.nr__hint.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.nr__progress {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: max(58px, calc(env(safe-area-inset-bottom) + 46px));
+  display: flex;
+  gap: 4px;
+  width: min(168px, 48vw);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.nr__progress i {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: rgba(16,16,16,.16);
+  transform: scaleX(.45);
+  transition: transform 260ms ease, background 260ms ease;
+}
+
+.nr__progress i.is-active {
+  background: #101010;
+  transform: scaleX(1);
+}
+
+.nr--complete .nr__progress i {
+  animation: nr-mark 580ms cubic-bezier(.2,.9,.2,1) both;
+}
+
+.nr--baseline {
+  background: #fff;
+}
+
+.nr--baseline .nr__loading p,
+.nr--baseline .nr__hint,
+.nr--baseline .nr__progress,
+.nr--baseline .nr__ghost {
+  display: none;
+}
+
+@keyframes nr-loading {
+  0% { transform: scaleX(.05); opacity: .2; }
+  50% { transform: scaleX(1); opacity: .9; }
+  100% { transform: scaleX(.05) translateX(950%); opacity: .2; }
+}
+
+@keyframes nr-ghost {
+  0% { left: 28%; top: 59%; opacity: 0; transform: translate(-50%,-50%) scale(.9); }
+  9% { opacity: .72; }
+  50% { top: 41%; }
+  91% { opacity: .72; }
+  100% { left: 76%; top: 59%; opacity: 0; transform: translate(-50%,-50%) scale(1); }
+}
+
+@keyframes nr-mark {
+  0% { transform: scaleX(.4); }
+  45% { transform: scaleX(1.25); }
+  100% { transform: scaleX(1); }
+}
+
+@media (max-width: 340px) {
+  .nr__hint {
+    bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
+    font-size: 9px;
+  }
+  .nr__progress {
+    bottom: max(48px, calc(env(safe-area-inset-bottom) + 38px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nr__loading span,
+  .nr__ghost.is-visible,
+  .nr--complete .nr__progress i {
+    animation: none;
+  }
+  .nr__ghost {
+    display: none;
+  }
+}
