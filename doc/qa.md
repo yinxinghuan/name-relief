@@ -48,3 +48,9 @@
 - 平均：4.3/5。
 - 低于 3 的类别：无。
 - 决策：Name Relief 的首个可验证垂直切片通过；完成正式海报、UUID、极限用户名和平台 iframe QA 后方可发布。
+
+## 标题锁定回归（2026-07-25）
+
+- 增加 `04·01 / PERSONAL RELIEF` 与 `NAME RELIEF` 纸面套印标题。
+- 390×844、320×568 均在 AlterU 顶栏下方完整可见，未遮挡用户名主体、幽灵手、进度或双指提示。
+- 证据：`_qa/ui/title-lockup-v1/before-390x844.png`、`after-390x844.png`、`after-320x568.png`。

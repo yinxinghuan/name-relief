@@ -52,6 +52,37 @@ canvas {
   touch-action: none;
 }
 
+.nr__title-lockup {
+  position: absolute;
+  z-index: 4;
+  top: max(22px, calc(env(safe-area-inset-top) + 18px));
+  left: 18px;
+  margin: 0;
+  color: #101010;
+  pointer-events: none;
+}
+.nr__title-lockup > span {
+  display: block;
+  margin: 0 0 7px 2px;
+  color: rgba(16,16,16,.48);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .2em;
+}
+.nr__title-lockup h1 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(34px, 11.3vw, 46px);
+  font-weight: 900;
+  line-height: .78;
+  letter-spacing: -.075em;
+  text-shadow: 4px 4px rgba(16,16,16,.13);
+}
+.nr__title-lockup h1 b { display: block; font-weight: inherit; }
+body:has(#alteru-guest-banner) .nr__title-lockup {
+  top: max(88px, calc(env(safe-area-inset-top) + 84px));
+}
+
 .nr__loading,
 .nr__error {
   position: absolute;
@@ -181,6 +212,7 @@ canvas {
 }
 
 .nr--baseline .nr__loading p,
+.nr--baseline .nr__title-lockup,
 .nr--baseline .nr__hint,
 .nr--baseline .nr__progress,
 .nr--baseline .nr__ghost {
@@ -208,6 +240,8 @@ canvas {
 }
 
 @media (max-width: 340px) {
+  .nr__title-lockup { left: 14px; }
+  .nr__title-lockup h1 { font-size: 33px; }
   .nr__hint {
     bottom: max(22px, calc(env(safe-area-inset-bottom) + 12px));
     font-size: 9px;

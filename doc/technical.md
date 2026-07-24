@@ -14,7 +14,7 @@
 - `src/main.ts`：页面状态、i18n、平台用户名、延迟初始化、进展、声音与幽灵手 DOM。
 - `src/ReliefExperience.ts`：原版 shader 复原、纹理生成、raycast、双指、浮雕波、RAF 生命周期。
 - `src/bridge.ts`：Aigram 原生/Web postMessage 请求桥。
-- `src/style.css`：纸面视觉、加载、Material `touch_app` 幽灵手、隐藏提示和 12 段刻痕。
+- `src/style.css`：纸面视觉、浮雕标题锁定、加载、Material `touch_app` 幽灵手、隐藏提示和 12 段刻痕。
 - `public/upstream/`：原版 `HAPPY DAYS` 字面与阴影纹理。
 - `public/THIRD_PARTY_NOTICES.txt`：Paola Demichelis 原作、来源和 MIT 文本。
 - `doc/`：需求、视觉、界面、技术与 QA 文档。
@@ -28,6 +28,8 @@
 ### 屏幕适配
 
 renderer 使用容器 CSS 尺寸，像素比上限为 2。桌面沿用原版正交距离 8；竖屏根据水平半视野计算，baseline 使用 8.4，产品模式使用 6.5，使姓名在窄屏更大而不改变原版基线。
+
+产品标题是独立父层 DOM，平台 guest shell 存在时通过 `body:has(#alteru-guest-banner)` 从顶部 22px 移至 88px；320px 宽时主标题降为 33px。`?baseline=1` 隐藏标题，不改变原版画面。
 
 ### Shader 与交互
 
