@@ -1,0 +1,9 @@
+{
+  "endpoint": "https://chat.aiwaves.tech/aigram/api/gen-image",
+  "origin": "https://aigram.app",
+  "generated_at": "2026-07-24T18:02:34.301851+00:00",
+  "generated_url": "https://cdn.aiwaves.tech/prod/telegram/avatar/0/1784916148568706.webp",
+  "prompt": "Edit this image while preserving the museum, hand, lighting and flowing ivory relief. Remove the carved B monogram from the upper-left of the slab completely and replace it with seamless ivory topographic waves matching the surrounding material. There must be no letter, symbol, inscription or readable character anywhere in the artwork. Return full-bleed square art with no added title, no frame, no logo and no watermark. Square 1:1 cinematic editorial key art, full bleed to every edge, one unmistakable central subject, dramatic depth, sophisticated contemporary color grading, high-end digital art, readable silhouette at tiny thumbnail size. Keep the central subject inside the middle 60 percent and leave the upper 22 percent as visually calm atmospheric space for a title. Bottom 20 percent contains only secondary atmosphere. ABSOLUTELY NO TEXT, NO LETTERS, NO WORDS, NO NUMBERS, NO LOGOS, NO WATERMARK, NO UI, NO PHONE, NO DEVICE FRAME, NO POSTER BORDER, NO MOCKUP, NO APP SCREEN.",
+  "ref_url": "https://cdn.aiwaves.tech/prod/telegram/avatar/0/1784916050031479.webp",
+  "postprocess": "center-crop to 1024 square; raster title overlay in top safe area"
+}
