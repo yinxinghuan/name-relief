@@ -4,6 +4,17 @@ export const apiOrigin = rawOrigin ? decodeURIComponent(rawOrigin) : null
 export const telegramId = params.get('telegram_id')
 export const isInAigram = Boolean(apiOrigin && telegramId)
 
+/** Read shell-owned identity state at action time; guest-shell may update it after sign-in. */
+export function isInAigramNow(): boolean {
+  return Boolean((window as any).Aigram?.isInAigram);
+}
+
+/** Read the current shell-owned player id, falling back to the launch query. */
+export function getTelegramId(): string | null {
+  const current = (window as any).Aigram?.telegramId;
+  return current == null || current === '' ? telegramId : String(current);
+}
+
 interface BridgeResult<T> {
   request_id: string
   success: boolean

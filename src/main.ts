@@ -1,5 +1,5 @@
 import { ReliefExperience } from './ReliefExperience'
-import { callAigramAPI, isInAigram, telegramId, type AigramResponse } from './bridge'
+import { callAigramAPI, isInAigramNow, getTelegramId, type AigramResponse } from './bridge'
 import './style.css'
 
 type Profile = { name?: string; user_name?: string }
@@ -146,10 +146,10 @@ function hideGhost() {
 }
 
 async function resolveName() {
-  if (baseline || !isInAigram || !telegramId) return
+  if (baseline || !isInAigramNow() || !getTelegramId()!) return
   try {
     const response = await callAigramAPI<AigramResponse<Profile>>(
-      `/note/telegram/user/get/info/by/telegram_id?telegram_id=${encodeURIComponent(telegramId)}`,
+      `/note/telegram/user/get/info/by/telegram_id?telegram_id=${encodeURIComponent(getTelegramId()!)}`,
     )
     name = cleanName(response?.data?.name || response?.data?.user_name)
   } catch { /* local fallback is intentional */ }
