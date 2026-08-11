@@ -5,9 +5,9 @@ import './style.css'
 type Profile = { name?: string; user_name?: string }
 type Locale = 'zh' | 'en'
 
-const locale: Locale = localStorage.getItem('game_locale') === 'en'
+const locale: Locale = alteruLocalStorage.getItem('game_locale') === 'en'
   ? 'en'
-  : localStorage.getItem('game_locale') === 'zh' || navigator.language.toLowerCase().startsWith('zh')
+  : alteruLocalStorage.getItem('game_locale') === 'zh' || navigator.language.toLowerCase().startsWith('zh')
     ? 'zh'
     : 'en'
 const text = {
